@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 
 const ProjectCard = ({ image, title, description, demoLink, repoLink }) => {
   return (
@@ -18,5 +18,12 @@ const ProjectCard = ({ image, title, description, demoLink, repoLink }) => {
   );
 };
 
-export default ProjectCard;
+ProjectCard.propTypes = {
+  image: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  demoLink: PropTypes.string.isRequired,
+  repoLink: PropTypes.string.isRequired,
+};
 
+export default ProjectCard;

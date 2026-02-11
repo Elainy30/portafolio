@@ -1,68 +1,34 @@
-import React from 'react';
 import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaGitAlt, FaGithub, FaNodeJs } from 'react-icons/fa';
 import { SiBabel, SiTailwindcss, SiRedux, SiJest, SiHeroku, SiMongodb, SiExpress } from 'react-icons/si';
+
+const skills = [
+  { label: 'HTML5', icon: FaHtml5 },
+  { label: 'CSS3', icon: FaCss3Alt },
+  { label: 'JavaScript', icon: FaJs },
+  { label: 'GitHub', icon: FaGithub },
+  { label: 'Git', icon: FaGitAlt },
+  { label: 'React', icon: FaReact },
+  { label: 'Redux', icon: SiRedux },
+  { label: 'Node.js', icon: FaNodeJs },
+  { label: 'Babel', icon: SiBabel },
+  { label: 'Tailwind CSS', icon: SiTailwindcss },
+  { label: 'Jest', icon: SiJest },
+  { label: 'Heroku', icon: SiHeroku },
+  { label: 'MongoDB', icon: SiMongodb },
+  { label: 'Express', icon: SiExpress },
+];
 
 const SkillsSection = () => {
   return (
     <div id="skills" className="skills-section">
       <h2>Habilidades</h2>
       <div className="skills-container">
-        <div className="skill">
-          <FaHtml5 />
-          <span>HTML5</span>
-        </div>
-        <div className="skill">
-          <FaCss3Alt />
-          <span>CSS3</span>
-        </div>
-        <div className="skill">
-          <FaJs />
-          <span>JavaScript</span>
-        </div>
-        <div className="skill">
-          <FaGithub />
-          <span>GitHub</span>
-        </div>
-        <div className="skill">
-          <FaGitAlt />
-          <span>Git</span>
-        </div>
-        <div className="skill">
-          <FaReact />
-          <span>React</span>
-        </div>
-        <div className="skill">
-          <SiRedux />
-          <span>Redux</span>
-        </div>
-        <div className="skill">
-          <FaNodeJs />
-          <span>Node.js</span>
-        </div>
-        <div className="skill">
-          <SiBabel />
-          <span>Babel</span>
-        </div>
-        <div className="skill">
-          <SiTailwindcss />
-          <span>Tailwind CSS</span>
-        </div>
-        <div className="skill">
-          <SiJest />
-          <span>Jest</span>
-        </div>
-        <div className="skill">
-          <SiHeroku />
-          <span>Heroku</span>
-        </div>
-        <div className="skill">
-          <SiMongodb />
-          <span>MongoDB</span>
-        </div>
-        <div className="skill">
-          <SiExpress />
-          <span>Express</span>
-        </div>
+        {skills.map(({ label, icon: Icon }) => (
+          <div key={label} className="skill">
+            <Icon />
+            <span>{label}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

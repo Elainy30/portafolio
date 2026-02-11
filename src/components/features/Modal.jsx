@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ReactModal from 'react-modal';
-import gif from '../../assets/gifs/modal.gif'; 
+import gif from '../../assets/gifs/modal.gif';
 
-ReactModal.setAppElement('#root'); // Asegura la accesibilidad para lectores de pantalla
+ReactModal.setAppElement('#root');
 
 const Modal = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -19,12 +19,11 @@ const Modal = () => {
       className="modal-content"
       overlayClassName="modal-overlay"
     >
-    <img src={gif} alt="Trabajando en mejoras" className="modal-gif" />
+      <img src={gif} alt="Trabajando en mejoras" className="modal-gif" />
       <h2>Estamos trabajando</h2>
       <p>
-        ¡Gracias por visitar mi portafolio! <br/>
-        Actualmente estamos trabajando en mejoras para ofrecerte una mejor experiencia.
-        ¡Estén atentos para más actualizaciones!
+        ¡Gracias por visitar mi portafolio! <br />
+        Actualmente estamos trabajando en mejoras para ofrecerte una mejor experiencia. ¡Estén atentos para más actualizaciones!
       </p>
       <button onClick={closeModal}>Cerrar</button>
     </ReactModal>
@@ -32,4 +31,3 @@ const Modal = () => {
 };
 
 export default Modal;
-
