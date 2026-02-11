@@ -1,25 +1,27 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Swal from 'sweetalert2';
-import logo from '../../assets/logos/contact.png';  
+import logo from '../../assets/logos/contact.png';
+
+const initialFormData = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  message: '',
+};
 
 const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(initialFormData);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
+  const handleChange = ({ target: { name, value } }) => {
+    setFormData((previousData) => ({
+      ...previousData,
       [name]: value,
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
     Swal.fire({
       title: 'Atención',
       text: 'Esta parte del formulario aún no está habilitada.',
@@ -29,10 +31,10 @@ const ContactForm = () => {
   };
 
   return (
-    <section  id="contact" className="contact-form-section">
+    <section id="contact" className="contact-form-section">
       <h2>Contacto</h2>
       <div className="contact-container">
-      <div className="contact-logo">
+        <div className="contact-logo">
           <img src={logo} alt="Personal Logo" />
         </div>
         <form className="contact-form" onSubmit={handleSubmit}>
